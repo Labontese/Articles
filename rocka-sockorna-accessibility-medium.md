@@ -1,75 +1,65 @@
 # Rock Your Socks. Then Rock Reality.
 
-**On World Down Syndrome Day, politicians post sock selfies. Meanwhile, the systems that should include everyone keep shutting people out.**
+**Today is World Down Syndrome Day. Mismatched socks are everywhere. But inclusion is not a wardrobe choice.**
 
 ---
 
-March 21 is World Down Syndrome Day. The tradition is simple: wear mismatched socks to celebrate difference. In Sweden we call it "Rocka sockorna." Rock your socks.
+March 21 is World Down Syndrome Day. The tradition is to wear mismatched socks to celebrate difference. In Sweden we call it "Rocka sockorna." Rock your socks.
 
-It is a beautiful idea.
+It is a beautiful idea. I genuinely mean that.
 
 And it is not enough.
 
-## The photo op problem
+## The awareness trap
 
-This year, like every year, Swedish politicians flooded social media with sock photos and heartfelt captions about "allas lika värde," the equal value of all people.
+Every year on this day, social media fills up with sock selfies. Politicians, brands, organizations. Colorful socks, warm captions about the equal value of all people.
 
-One of them was a government minister. Colorful socks. Big smile. A caption about inclusion, diversity and the strength of seeing each other.
+The engagement is enormous. The hearts pour in.
 
-The comment section told a different story.
+But then March 22 arrives. The socks go back in the drawer. And the barriers remain exactly where they were.
 
-Between the heart emojis and cheerful supporters, one comment stood out. A citizen pointed out that the same government posting feel-good content about disability is actively cutting funding for LSS, Sweden's law that guarantees personal assistance and independent living for people with disabilities.
+Awareness without action is decoration.
 
-That is not inclusion. That is PR.
+## What barriers actually look like
 
-## The gap between words and budgets
+For people with disabilities, exclusion is rarely dramatic. It is structural. Quiet. Built into systems that were never designed with them in mind.
 
-Sweden's right-of-center bloc has held government power for the majority of the last two decades (2006 to 2014, and again from 2022). During that time, eligibility for personal assistance has been tightened. Needs assessments have become stricter. People who previously lived independent lives have lost their support.
+A government website that cannot be navigated with a keyboard. A banking app that does not work with a screen reader. A healthcare portal where the contrast is so low that someone with a visual impairment simply cannot read it.
 
-When this gets pointed out, the reflex in comment sections is predictable: blame the Social Democrats. Even when they are not in power. Even when the cuts happened under a different government entirely.
-
-That deflection is not an argument. It is a strategy. And it only works if nobody checks the receipts.
-
-The person who holds power owns the responsibility. Full stop.
-
-## Accessibility is not a hashtag
-
-This is where my work comes in.
-
-I run the technical side of Holm Digital, a Swedish consultancy focused on digital accessibility. We audit websites against WCAG standards. We build open source tools that help organizations test and fix accessibility issues. We track regulatory frameworks across Europe.
-
-We do this work every single day. Not on March 21. Not for a photo op. Every day.
-
-And here is what that work has taught me: accessibility is not a nice-to-have. It is not a branding exercise. It is a fundamental requirement for a society that claims to value all people equally.
-
-When a government website fails to meet basic accessibility standards, it is not a technical oversight. It is exclusion by design. When a bank, a healthcare portal, or a school platform cannot be used with a screen reader, it sends a clear message: you were not considered.
+These are not edge cases. These are everyday services that millions of people depend on. And when they are not accessible, people are locked out. Not metaphorically. Literally.
 
 ## Why we work in accessibility
 
-People ask why we chose this field. The answer is straightforward.
+I run the technical side of Holm Digital, a Swedish consultancy focused on digital accessibility. We audit websites against WCAG standards. We build open source tools that help organizations find and fix accessibility issues. We track regulatory frameworks across Europe.
 
-Digital services are not optional anymore. You need them to access healthcare, banking, education, government services, employment. If those services are not accessible, people are locked out of society.
+People sometimes ask why we chose this field. The answer is simple.
 
-Not metaphorically. Literally.
+Digital services are no longer optional. You need them for healthcare, banking, education, government services, employment. If those services shut people out, the sock selfies do not matter.
 
-The European Accessibility Act (EAA) takes effect on June 28, 2025. It will require digital products and services across the EU to meet accessibility standards. This is a step forward. But legislation alone does not fix anything. Implementation does.
+The European Accessibility Act has been in effect since June 2025. It requires digital products and services across the EU to meet accessibility standards. That is a step forward. But legislation on paper changes nothing. Implementation does.
 
-That is what we do. We help organizations move from "we support accessibility" to actually being accessible. Through audits, advisory, open source tooling, and honest conversations about what compliance really means.
+That is what we do. We help organizations move from "we support inclusion" to actually being inclusive. Through audits, advisory, open source tooling, and honest conversations about what compliance really means.
 
-## Rock the socks. Then do the work.
+## The door test
 
-I have nothing against mismatched socks. I have nothing against awareness days. Visibility matters. Representation matters.
+Last year, an image made the rounds on Swedish social media that stuck with me. A grey, institutional corridor. A door marked "Restricted access." And on that door, a cheerful photo of colorful, mismatched socks.
 
-But visibility without action is performance.
+It captured something perfectly. The gap between what we say about inclusion and what people actually experience.
 
-If you posted a sock photo today, great. Now ask yourself:
+Today, ask yourself:
 
 - Is your website accessible?
 - Can someone using a screen reader complete a purchase, book an appointment, or read your content?
-- Does your organization meet WCAG 2.1 AA?
-- Are you ready for the EAA?
+- Does your organization meet WCAG 2.2 AA?
+- Are you compliant with the European Accessibility Act?
 
 If the answer is no, or "I don't know," that is where the real work starts.
+
+## Rock the socks. Then do the work.
+
+I have nothing against mismatched socks. Visibility matters. Representation matters. Days like today matter.
+
+But a sock on your foot is not the same as a ramp at the entrance. An Instagram post is not the same as an accessible checkout flow. A caption about equal value is not the same as a budget that reflects it.
 
 Rocking your socks takes five seconds. Rocking reality takes commitment.
 
@@ -77,4 +67,4 @@ We chose reality.
 
 ---
 
-*Daniel Holm is the tech lead at Holm Digital, a Swedish digital accessibility consultancy. He builds open source accessibility tools and helps organizations meet WCAG and EAA compliance. Find out more at holmdigital.se*
+*Daniel Holm is the tech lead at Holm Digital, a Swedish digital accessibility consultancy. He builds open source accessibility tools and helps organizations meet WCAG and EAA compliance. Learn more at holmdigital.se*
