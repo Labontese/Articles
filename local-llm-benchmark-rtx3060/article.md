@@ -26,7 +26,7 @@ Every model ran the same 6 prompts on the same hardware in the same session:
 - **Non-English language** (Swedish welfare system explanation)
 - **Factual knowledge** (TCP vs UDP)
 - **Code generation** (Sieve of Eratosthenes in Python)
-- **Logic/reasoning** (the classic sheep riddle)
+- **Logic/reasoning** (a classic riddle: "A farmer has 17 sheep. All but 9 die. How many are left?")
 - **Summarization** (AI industry impact paragraph)
 - **Creative writing** (haiku about a server room at 3 AM)
 
@@ -34,7 +34,23 @@ All models used Ollama's default quantization (typically Q4_K_M). Thinking model
 
 ## The Results
 
-Here's how they ranked overall, from best to worst:
+Ranked by overall quality across all six tests, not speed:
+
+| Model | Params | tok/s | VRAM | Logic | Code | Swedish | Verdict |
+|-------|--------|-------|------|-------|------|---------|---------|
+| Gemma 3 | 12B | 5.6 | 11.6 GB | ✓ | ✓ | ✓ | **Best quality** |
+| Qwen 3.5 | 8B | 9.3 | 11.4 GB | ✓* | ✓ | ✓ | Deep thinker |
+| DeepSeek-R1 | 8B | 4.5 | 8.1 GB | ✓* | ✓ | OK | Best reasoning |
+| Qwen 3.5 | 4B | 63.5 | 11.1 GB | ✓* | ✓ | —* | **Fastest** |
+| Qwen 2.5 Coder | 7B | 30.1 | 9.6 GB | ✓ | ✓ | ✗ | Best for code |
+| Llama 3.2 | 3B | 13.0 | 8.2 GB | ✓ | ✓ | ~OK | Best balance |
+| Mistral | 7B | 11.7 | 9.4 GB | ✓ | **✗** | OK | Wrong return type |
+| Phi-4 Mini | 3.8B | 9.4 | 7.9 GB | ~✓ | ✓ | ~OK | Confused reasoning |
+| Llama 3.1 | 8B | 4.7 | 7.1 GB | **✗** | ✓ | OK | Only logic failure |
+
+*✓\* = correct answer in thinking field | —\* = empty output (thinking consumed token budget)*
+
+Here's the breakdown:
 
 - **Gemma 3 12B** (5.6 tok/s, 11.6 GB VRAM) Best quality across the board. Correct logic, clean code, natural Swedish, perfect haiku. Still the slowest traditional model.
 - **Qwen 3.5 8B** (9.3 tok/s, 11.4 GB VRAM) Excellent code and Swedish. Deep reasoning in thinking field. But visible output was empty on 4 of 6 tests because thinking consumed the token budget.
@@ -68,9 +84,7 @@ If quality matters more than speed, Gemma 3 is the model to run locally.
 
 ### 3. Only one model failed the logic test
 
-"A farmer has 17 sheep. All but 9 die. How many sheep are left?"
-
-Eight of nine models answered correctly (9). The single failure was instructive:
+The sheep riddle (correct answer: 9) tripped up just one model out of nine.
 
 **Llama 3.1 8B** answered 8. It interpreted "all but 9" as a subtraction: "subtract 9 from the total number of sheep, because all but those 9 have died." Then it subtracted 9 from 17 and got 8. The reasoning was internally consistent but based on a misparse of English idiom.
 
@@ -154,11 +168,11 @@ NIM's optimization is genuinely faster. But its ecosystem assumes datacenter har
 
 ---
 
-## What I Didn't Test
+## What's Next
 
-This benchmark covers single-turn prompts only. I didn't test multi-turn conversations, RAG pipelines, mathematical analysis, or translation tasks. I also didn't test NIM on native Linux with a datacenter GPU, which would have been a fairer speed comparison. And I didn't try larger models via aggressive quantization (like Llama 3.1 70B in Q2).
+This benchmark covers single-turn prompts. The obvious next steps: multi-turn conversations to see how context handling degrades, RAG pipelines with local vector stores, and NIM on native Linux with a datacenter GPU for a fair speed comparison. I'm also curious about running Llama 3.1 70B in Q2 quantization to see if a heavily compressed large model beats a full-precision small one.
 
-These are all worth exploring, but that's a different article.
+If there's interest, I'll follow up.
 
 ---
 
@@ -175,4 +189,4 @@ All models ran the same 6 prompts on the same hardware in the same session.
 
 ---
 
-*Full benchmark data and raw model responses are available in the [data/](data/) folder.*
+*Full benchmark data and raw model responses are available on [GitHub](https://github.com/Labontese/Articles/tree/main/local-llm-benchmark-rtx3060).*
