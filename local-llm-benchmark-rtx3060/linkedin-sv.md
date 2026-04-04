@@ -3,100 +3,86 @@
 ![9 glasfår omringar ett NVIDIA RTX-grafikkort på ett träbord](images/cover.png)
 *Hur många får ser du? Rätt svar avslöjar mer om AI än du tror.*
 
-Den snabbaste modellen i mitt test producerade 63,5 tokens per sekund. Det är snabbare än de flesta skriver. En thinking-modell med 4 miljarder parametrar, helt lokalt på ett vanligt gamingkort.
+Den snabbaste modellen i mitt test producerade 68 tokens per sekund. På ett begagnat gamingkort för ungefär 2 000 kr.
 
-Den returnerade också tomma svar på fyra av sex tester.
-
-Välkommen till lokala LLM:er 2026: imponerande och frustrerande, ofta samtidigt.
+Men den mest intressanta upptäckten handlade inte om hastighet. Det var hur mycket token-budgeten förändrar allt: samma modell som gav tomma svar i en körning producerade utmärkta svar i nästa, bara genom att ge den mer utrymme att tänka.
 
 ---
 
 *Testat 4 april 2026 | Ollama 0.20.2 | RTX 3060 12GB*
 
-Jag körde 9 open source-modeller genom 6 standardiserade uppgifter på ett NVIDIA RTX 3060 (12GB VRAM) med Ollama. Inga moln-API:er. Ingen enterprise-hårdvara. Bara ett vanligt grafikkort och ett Python-script.
-
-Testerna:
-- Svenska (förklara välfärdssystemet)
-- Faktakunskap (TCP vs UDP)
-- Kodgenerering (Python-funktion)
-- Logik ("En bonde har 17 får. Alla utom 9 dör. Hur många är kvar?")
-- Sammanfattning
-- Kreativt skrivande (haiku)
+Jag körde 9 open source-modeller genom 6 standardiserade uppgifter, varje modell **två gånger**: en gång med standard-budget och en gång med 3-5x fler tokens. Inga moln-API:er. Bara ett vanligt grafikkort och ett Python-script.
 
 ---
 
-Här är de fem viktigaste lärdomarna:
+Här är de viktigaste lärdomarna:
 
-**1. Qwen 3.5 4B kör i 63 tokens per sekund. Men du kan inte använda de flesta svaren.**
+**1. Token-budgeten förändrar allt.**
 
-En 4-miljarders thinking-modell snabbare än jag kan läsa. På ett begagnat gamingkort för ungefär 2 000 kr.
+Samma modeller. Samma frågor. Samma hårdvara. Enda skillnaden var hur många tokens varje modell fick generera.
 
-Haken: på fyra av sex tester var det synliga svaret helt tomt. Modellens tänkande åt upp hela token-budgeten innan den hann producera output. När den väl producerade svar (som en primtalsalgoritm i Python) var koden korrekt och välstrukturerad.
+GLM-4.7-Flash kraschade helt i standard-körningen. Med hög budget producerade den synliga svar på 5 av 6 tester. En modell som verkade helt trasig var egentligen bara svältfödd på tokens.
 
-Det är inte en trasig modell. Det är ett konfigurationsproblem. Med generösare token-budget kan den här modellen vara extraordinär.
+Qwen 3.5 4B gick från 2 synliga svar till 4. Men även med 4 000 tokens för logiktestet spenderade den alla 4 000 på internt tänkande utan att producera ett synligt svar.
 
-**2. Gemma 3 12B vinner fortfarande i kvalitet.**
+Innan du dömer en modell som dålig: prova med tre gånger så många tokens.
 
-5,6 tokens per sekund. Inte snabbt. Men enda modellen som klarade ALLA kategorier felfritt. Naturlig svenska med korrekta termer (Försäkringskassan, A-kassa, föräldrapenning). Ren kod. Perfekt haiku med 5-7-5 stavelser. Tydlig logik.
+**2. Fler tokens ger också högre hastighet.**
 
-Vill du ha bäst kvalitet lokalt? Gemma 3.
+Det här var oväntat:
 
-**3. Bara EN modell misslyckades med logiktestet.**
+Qwen 2.5 Coder: 30 → **68 tok/s** (+127%)
+Qwen 3.5 8B: 9,3 → **17,6 tok/s** (+89%)
+DeepSeek-R1: 4,5 → **6,7 tok/s** (+49%)
 
-Rätt svar: 9. Åtta av nio modeller klarade det. Llama 3.1 8B var ensam om att svara 8. Den tolkade "all but 9" som en subtraktion och drog 9 från 17.
+Förklaringen: med låga token-gränser spenderar modeller proportionellt mer tid på prompt-utvärdering. Med högre gränser når GPU:n full genomströmning.
 
-Thinking-modellerna hade djupast resonemang. Qwen 3.5 4B analyserade i sitt tänkande om frågan kunde vara en fälla, övervägde alternativa tolkningar, och eliminerade dem systematiskt.
+**3. Llama 3.1 fixade sin logik med mer utrymme.**
 
-**4. Mistral kan fortfarande inte skriva en korrekt funktionssignatur.**
+I standard-körningen var Llama 3.1 8B den enda modellen som misslyckades med fårfrågan (svarade 8). Med 1 000 tokens istället för 200 svarade den korrekt (9) med tydligt resonemang.
 
-Uppgiften: skriv en funktion som returnerar primtal. Mistral returnerade `List[bool]`, en boolean-array. Inte primtalen själva.
+Standard-testets "enda logik-misslyckande" handlade inte om modellens förmåga. Det handlade om testförhållandena.
 
-Alla andra modeller returnerade `list[int]` med faktiska primtal. Mistrals implementation är tekniskt en giltig primtalsalgoritm, men den svarar inte på frågan som ställdes.
+**4. Gemma 3 12B behöver inte hög budget för att lysa.**
 
-**5. Svenska avslöjar allt.**
+5,8 tok/s. Långsammast. Men enda modellen som producerade synliga, högkvalitativa svar på alla sex tester i BÅDA körningarna. Naturlig svenska, ren kod, perfekt haiku. Den vet när den ska sluta.
 
-Tre tydliga nivåer:
+**5. Thinking-modeller kan tänka för evigt.**
 
-Pålitlig: Gemma 3 och Qwen 3.5 8B producerade naturlig svenska med korrekta termer.
+Även med 4 000 tokens producerade Qwen 3.5 4B 11 507 tecken internt resonemang utan att skriva ett synligt svar. De har ingen "jag har tänkt klart"-tröskel. De tänker tills budgeten tar slut.
 
-Användbar men bristfällig: Mistral, DeepSeek-R1, Llama-modellerna. Begripligt men med grammatiska fel.
+I produktion behöver thinking-modeller inte bara hög token-budget utan explicit konfiguration som reserverar tokens för det synliga svaret.
 
-Oanvändbar: Qwen 2.5 Coder genererade ord som inte existerar på svenska: "Sjukvårdsvidgothet", "försärtshushåll". Phi-4 Mini skrev "Försköteskassan" istället för Försäkringskassan.
+**6. Svenska avslöjar fortfarande allt.**
+
+Fler tokens förbättrade inte svenska-kvaliteten. Modeller som producerar dålig svenska gör det på grund av träningsdata, inte token-gränser.
+
+Pålitlig: Gemma 3 och Qwen 3.5 8B.
+Användbar: Mistral, DeepSeek-R1, Llama-modellerna.
+Oanvändbar: Qwen 2.5 Coder ("Sjukvårdsvidgothet") och Phi-4 Mini ("Försköteskassan").
 
 ---
 
-**Överraskande: parametrar säger ingenting om VRAM.**
-
-Qwen 3.5 4B (4 miljarder parametrar) äter 11,1 GB VRAM. Gemma 3 (12 miljarder parametrar) äter 11,6 GB. Llama 3.1 med 8 miljarder parametrar klarar sig på 7,1 GB.
-
-Thinking-modeller lagrar extra kontext för sitt resonemang. Kvantisering och arkitektur spelar mer roll än modellstorlek.
-
----
-
-**Jag testade även NVIDIA NIM. Det funkade inte.**
-
-NIM klassar consumer-GPU:er som "non-free" och blockerar dem. Även med workarounds: på Windows delar drivrutinen VRAM mellan skrivbord och compute, så NIM såg bara 7 av 12 GB som "ledigt."
-
-Ollama: vilken GPU som helst, alla OS, 30 sekunder till första prompten.
-NIM: kräver datacenter-GPU (A100/H100), NGC-konto, Docker-login, licensgodkännande. Gav aldrig ett enda svar på min setup.
+**NVIDIA NIM funkade fortfarande inte.** Consumer-GPU:er blockeras. Ollama är det realistiska valet.
 
 ---
 
 **Snabba rekommendationer:**
 
-Bäst kvalitet: Gemma 3 12B
-Bäst resonemang: DeepSeek-R1 8B (bara 8,1 GB VRAM)
-Bäst hastighet med användbar output: Llama 3.2 3B (13 tok/s) eller Qwen 2.5 Coder (30 tok/s)
-Högst potential: Qwen 3.5 4B (63 tok/s med rätt konfiguration)
-Undvik: Llama 3.1 8B (långsammast, enda som misslyckades med logiken)
+Bäst kvalitet: Gemma 3 12B (konsekvent i båda körningarna)
+Bäst hastighet: Qwen 2.5 Coder 7B (68 tok/s med hög budget)
+Bäst balans: Llama 3.2 3B (13 tok/s, korrekt logik, rimlig svenska)
+Högst potential: Qwen 3.5 4B (63 tok/s, men kräver konfiguration)
+Mest förbättrad: GLM-4.7-Flash (från helt trasig till 5/6 svar)
+Viktigast: **Ge modellerna fler tokens innan du dömer dem.**
 
 Vill du använda modellerna med ett ChatGPT-liknande gränssnitt? Kolla in Open WebUI (github.com/open-webui/open-webui).
 
 ---
 
-Fullständig benchmark-data, alla modellsvar och Python-scriptet finns på GitHub:
+Fullständig benchmark-data för båda körningarna finns på GitHub:
 github.com/Labontese/Articles/tree/main/local-llm-benchmark-rtx3060
 
-Har du kört AI lokalt? Vilken modell, och fick du tomma svar?
+Har du kört AI lokalt? Vilken modell, och hur många tokens gav du den?
 
 #AI #LLM #LocalAI #Ollama #RTX3060 #OpenSource #HomeLab #NVIDIA
