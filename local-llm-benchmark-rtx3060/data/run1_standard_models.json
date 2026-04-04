@@ -1,0 +1,769 @@
+{
+  "timestamp": "2026-04-03T21:46:39.055954",
+  "gpu_info": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "vram_total_mb": 12288
+  },
+  "ollama_version": "ollama version is 0.18.0",
+  "test_prompts": [
+    {
+      "id": "swedish_knowledge",
+      "category": "Swedish",
+      "prompt": "Förklara kort hur det svenska välfärdssystemet fungerar. Svara på svenska.",
+      "max_tokens": 400
+    },
+    {
+      "id": "english_knowledge",
+      "category": "Knowledge",
+      "prompt": "Explain the difference between TCP and UDP in networking. Be concise.",
+      "max_tokens": 300
+    },
+    {
+      "id": "coding_python",
+      "category": "Coding",
+      "prompt": "Write a Python function that finds all prime numbers up to n using the Sieve of Eratosthenes. Include type hints and a brief docstring.",
+      "max_tokens": 500
+    },
+    {
+      "id": "reasoning_logic",
+      "category": "Reasoning",
+      "prompt": "A farmer has 17 sheep. All but 9 die. How many sheep are left? Explain your reasoning step by step.",
+      "max_tokens": 200
+    },
+    {
+      "id": "summarization",
+      "category": "Summarization",
+      "prompt": "Summarize the following in 2-3 sentences:\n\nArtificial intelligence has transformed numerous industries over the past decade. In healthcare, AI systems can now detect certain cancers with accuracy rivaling experienced radiologists. In finance, algorithmic trading powered by machine learning accounts for a significant portion of daily market volume. Transportation is being revolutionized by autonomous vehicles that use deep learning for navigation. However, these advances also raise important questions about job displacement, privacy, algorithmic bias, and the concentration of power among a few large technology companies.",
+      "max_tokens": 200
+    },
+    {
+      "id": "creative_writing",
+      "category": "Creative",
+      "prompt": "Write a haiku about a server room at 3 AM.",
+      "max_tokens": 100
+    }
+  ],
+  "benchmarks": [
+    {
+      "model": "deepseek-r1:8b",
+      "vram_after_load_mb": 10922,
+      "avg_tokens_per_sec": 4.78,
+      "results": [
+        {
+          "prompt_id": "swedish_knowledge",
+          "category": "Swedish",
+          "response": "Det svenska välfärdssystemet är baserat på en kombination av statlig, kommunal och privat sektor. Här är de viktigaste delarna:\n\n1.  **Sjukvård:** Erhålls via staten (landsting och regioner) och erbjuder praktisk behandling och läk",
+          "tokens_generated": 400,
+          "tokens_per_sec": 4.69,
+          "prompt_tokens": 26,
+          "prompt_eval_tokens_per_sec": 22.7,
+          "total_time_sec": 87.01,
+          "vram_used_mb": 10920,
+          "vram_delta_mb": -2
+        },
+        {
+          "prompt_id": "english_knowledge",
+          "category": "Knowledge",
+          "response": "",
+          "tokens_generated": 300,
+          "tokens_per_sec": 4.75,
+          "prompt_tokens": 16,
+          "prompt_eval_tokens_per_sec": 3.98,
+          "total_time_sec": 67.62,
+          "vram_used_mb": 10920,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "coding_python",
+          "category": "Coding",
+          "response": "",
+          "tokens_generated": 500,
+          "tokens_per_sec": 4.72,
+          "prompt_tokens": 34,
+          "prompt_eval_tokens_per_sec": 45.43,
+          "total_time_sec": 107.21,
+          "vram_used_mb": 10925,
+          "vram_delta_mb": 5
+        },
+        {
+          "prompt_id": "reasoning_logic",
+          "category": "Reasoning",
+          "response": "",
+          "tokens_generated": 200,
+          "tokens_per_sec": 4.89,
+          "prompt_tokens": 29,
+          "prompt_eval_tokens_per_sec": 22.77,
+          "total_time_sec": 42.46,
+          "vram_used_mb": 10926,
+          "vram_delta_mb": 1
+        },
+        {
+          "prompt_id": "summarization",
+          "category": "Summarization",
+          "response": "",
+          "tokens_generated": 200,
+          "tokens_per_sec": 4.78,
+          "prompt_tokens": 109,
+          "prompt_eval_tokens_per_sec": 146.17,
+          "total_time_sec": 42.87,
+          "vram_used_mb": 10925,
+          "vram_delta_mb": -1
+        },
+        {
+          "prompt_id": "creative_writing",
+          "category": "Creative",
+          "response": "",
+          "tokens_generated": 100,
+          "tokens_per_sec": 4.85,
+          "prompt_tokens": 15,
+          "prompt_eval_tokens_per_sec": 20.46,
+          "total_time_sec": 21.56,
+          "vram_used_mb": 10927,
+          "vram_delta_mb": 2
+        }
+      ]
+    },
+    {
+      "model": "gemma3:12b",
+      "vram_after_load_mb": 11153,
+      "avg_tokens_per_sec": 3.77,
+      "results": [
+        {
+          "prompt_id": "swedish_knowledge",
+          "category": "Swedish",
+          "response": "Det svenska välfärdssystemet är ett omfattande system som syftar till att ge alla invånare en grundläggande trygghet och möjlighet till ett bra liv, oavsett bakgrund. Här är en kort förklaring:\n\n**Grundidé:** Alla ska ha rätt till grundläggande saker som hälsa, utbildning, socialt skydd och ålderdomsförsörjning.\n\n**Finansiering:** Systemet finansieras främst genom skatter.\n\n**Huvuddelar:**\n\n*   **Hälso- och sjukvård:**  Offentligt finansierad vård för alla. Du betalar oftast en mindre patientavgift, men den större delen täcks av staten.\n*   **Utbildning:** Sponsrad från förskola till universitet, oftast gratis.\n*   **Socialförsäkringar:**  Inkluderar:\n    *   **Försörjningsstöd (socialbidrag):** För de som inte har tillräckliga inkomster.\n    *   **A-kassa:**  Ersättning vid arbetslöshet.\n    *   **Pensionssystemet:**  Spara till ålderdom, både genom allmän pension och genom tjänstepension.\n    *   **Sjukpenning:** Vid sjukdom.\n    *   **Föräldrapenning:** Vid föräldraledighet.\n*   **Barnomsorg:** Subventionerad barnomsorg (förskolor och liknande).\n\n**Kort sagt:**  Sverige strävar efter att ge medborgarna en trygghet och möjlighet till ett bra liv genom ett system som finansieras av skatter och som erbjuder en rad olika tjänster och förmåner.\n\n\nVill du veta mer om någon specifik del?\n",
+          "tokens_generated": 399,
+          "tokens_per_sec": 3.46,
+          "prompt_tokens": 29,
+          "prompt_eval_tokens_per_sec": 19.76,
+          "total_time_sec": 117.5,
+          "vram_used_mb": 11168,
+          "vram_delta_mb": 15
+        },
+        {
+          "prompt_id": "english_knowledge",
+          "category": "Knowledge",
+          "response": "**TCP (Transmission Control Protocol):**\n\n*   **Reliable:** Guarantees data delivery in the correct order. Uses handshakes, acknowledgements, and retransmissions.\n*   **Connection-oriented:** Establishes a connection before sending data.\n*   **Slower:** Due to overhead for reliability features.\n*   **Examples:** Web browsing (HTTP), email (SMTP), file transfer (FTP).\n\n**UDP (User Datagram Protocol):**\n\n*   **Unreliable:** No guarantees of delivery or order.  Data packets may be lost or arrive out of sequence.\n*   **Connectionless:**  Sends data without establishing a connection.\n*   **Faster:** Less overhead than TCP.\n*   **Examples:** Online gaming, video streaming, DNS.\n\n\n\n**In short:** TCP is like sending a registered letter (reliable), while UDP is like sending a postcard (fast, but might get lost).",
+          "tokens_generated": 196,
+          "tokens_per_sec": 3.54,
+          "prompt_tokens": 22,
+          "prompt_eval_tokens_per_sec": 20.87,
+          "total_time_sec": 57.02,
+          "vram_used_mb": 11168,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "coding_python",
+          "category": "Coding",
+          "response": "```python\ndef sieve_of_eratosthenes(n: int) -> list[int]:\n  \"\"\"\n  Finds all prime numbers up to n using the Sieve of Eratosthenes.\n\n  Args:\n    n: The upper limit for finding prime numbers (inclusive).\n\n  Returns:\n    A list of prime numbers up to n.\n  \"\"\"\n\n  if n < 2:\n    return []\n\n  is_prime = [True] * (n + 1)\n  is_prime[0] = is_prime[1] = False\n\n  for i in range(2, int(n**0.5) + 1):\n    if is_prime[i]:\n      for j in range(i*i, n + 1, i):\n        is_prime[j] = False\n\n  primes = [i for i in range(2, n + 1) if is_prime[i]]\n  return primes\n```",
+          "tokens_generated": 215,
+          "tokens_per_sec": 3.68,
+          "prompt_tokens": 40,
+          "prompt_eval_tokens_per_sec": 63.42,
+          "total_time_sec": 59.73,
+          "vram_used_mb": 11194,
+          "vram_delta_mb": 26
+        },
+        {
+          "prompt_id": "reasoning_logic",
+          "category": "Reasoning",
+          "response": "Okay, let's break this down:\n\n1. **Start with the initial number:** The farmer begins with 17 sheep.\n2. **\"All but 9 die\":** This means that 9 sheep *did not* die. They are the ones that were \"not all\" that died.\n3. **Therefore:** There are 9 sheep left.\n\n**Answer:** There are 9 sheep left.\n\n\n\nIt's a bit of a trick question designed to make you think about subtraction!",
+          "tokens_generated": 108,
+          "tokens_per_sec": 3.72,
+          "prompt_tokens": 36,
+          "prompt_eval_tokens_per_sec": 44.26,
+          "total_time_sec": 30.46,
+          "vram_used_mb": 11200,
+          "vram_delta_mb": 6
+        },
+        {
+          "prompt_id": "summarization",
+          "category": "Summarization",
+          "response": "AI has rapidly revolutionized industries like healthcare, finance, and transportation with advancements like cancer detection, algorithmic trading, and autonomous vehicles. While offering significant benefits, this progress also presents challenges including potential job losses, privacy concerns, and the risk of algorithmic bias and concentrated power. Addressing these ethical and societal implications is crucial as AI continues to evolve.",
+          "tokens_generated": 68,
+          "tokens_per_sec": 3.76,
+          "prompt_tokens": 111,
+          "prompt_eval_tokens_per_sec": 128.7,
+          "total_time_sec": 19.49,
+          "vram_used_mb": 11200,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "creative_writing",
+          "category": "Creative",
+          "response": "Hum of cooling fans,\nGreen lights blink in silent rows,\nData sleeps tonight.",
+          "tokens_generated": 19,
+          "tokens_per_sec": 4.49,
+          "prompt_tokens": 22,
+          "prompt_eval_tokens_per_sec": 18.86,
+          "total_time_sec": 5.84,
+          "vram_used_mb": 11200,
+          "vram_delta_mb": 0
+        }
+      ]
+    },
+    {
+      "model": "glm-4.7-flash:latest",
+      "error": "Failed to load model",
+      "results": []
+    },
+    {
+      "model": "llama3.1:8b",
+      "vram_after_load_mb": 7114,
+      "avg_tokens_per_sec": 5.36,
+      "results": [
+        {
+          "prompt_id": "swedish_knowledge",
+          "category": "Swedish",
+          "response": "Det svenska välfärdssystemet bygger på ett system med statsfinansierade sociala trygghetsförsäkringar och offentliga tjänster som främst finansieras genom skatter. Människor som arbetar in i systemet betalar självrisker (premie) som används till att finansiera pension, sjuk- och arbetslöshetsförsäkring, barnbidrag osv. Efter pensionsålder har man rätt att ta ut pension ur försäkeringen.\n\nI Sverige står staten för merparten av utgifterna för sociala trygghetssystemet, cirka 70 procent av kostnaderna. Arbetsgivaravgifter och statsbidrag finansierar systemet.",
+          "tokens_generated": 181,
+          "tokens_per_sec": 5.36,
+          "prompt_tokens": 34,
+          "prompt_eval_tokens_per_sec": 24.24,
+          "total_time_sec": 35.64,
+          "vram_used_mb": 7114,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "english_knowledge",
+          "category": "Knowledge",
+          "response": "**TCP (Transmission Control Protocol)**\n\n* Connection-oriented: establishes a connection before data is sent\n* Reliable: ensures data is delivered in order, with error checking and correction\n* Ordered: sends data packets in sequence to ensure correct delivery\n* Synchronous: sender waits for acknowledgement from receiver before sending next packet\n\n**UDP (User Datagram Protocol)**\n\n* Connectionless: no prior connection established before sending data\n* Unreliable: does not guarantee delivery or order of data packets\n* Asynchronous: sender sends data without waiting for acknowledgement from receiver",
+          "tokens_generated": 113,
+          "tokens_per_sec": 5.49,
+          "prompt_tokens": 24,
+          "prompt_eval_tokens_per_sec": 25.83,
+          "total_time_sec": 21.88,
+          "vram_used_mb": 7114,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "coding_python",
+          "category": "Coding",
+          "response": "**Sieve of Eratosthenes Implementation in Python**\n=====================================================\n\nThe following function uses the Sieve of Eratosthenes algorithm to find all prime numbers up to `n`.\n\n```python\ndef sieve_of_eratosthenes(n: int) -> list[int]:\n    \"\"\"\n    Finds all prime numbers up to n using the Sieve of Eratosthenes.\n\n    Args:\n        n (int): The upper bound for finding prime numbers.\n\n    Returns:\n        list[int]: A list of all prime numbers up to n.\n    \"\"\"\n    # Create a boolean array, prime, of size n+1\n    prime: list[bool] = [True] * (n + 1)\n    \n    # 0 and 1 are not prime numbers\n    prime[0] = prime[1] = False\n    \n    # Iterate from 2 to sqrt(n)\n    for p in range(2, int(n ** 0.5) + 1):\n        # If p is a prime number, mark its multiples as non-prime\n        if prime[p]:\n            for i in range(p * p, n + 1, p):\n                prime[i] = False\n    \n    # Return a list of all prime numbers in the range [2, n]\n    return [p for p in range(2, n + 1) if prime[p]]\n```\n\n**Example Usage:**\n\n```python\nprint(sieve_of_eratosthenes(30))  # Output: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]\n```\n\nThis function takes an integer `n` as input and returns a list of all prime numbers up to `n`. It uses the Sieve of Eratosthenes algorithm to efficiently find prime numbers. The time complexity is O(n log log n) and the space complexity is O(n).",
+          "tokens_generated": 404,
+          "tokens_per_sec": 5.17,
+          "prompt_tokens": 42,
+          "prompt_eval_tokens_per_sec": 76.61,
+          "total_time_sec": 79.42,
+          "vram_used_mb": 7115,
+          "vram_delta_mb": 1
+        },
+        {
+          "prompt_id": "reasoning_logic",
+          "category": "Reasoning",
+          "response": "Let's break it down:\n\n1. The farmer starts with 17 sheep.\n2. \"All but 9 die\" means that only 9 of the original sheep survive, while the rest (all except 9) die.\n3. To find out how many sheep are left, we need to subtract the number of dead sheep from the total number of sheep.\n\nSince all but 9 die, that means 17 - 9 = 8 sheep died.\n\nSo, the number of sheep that survived is not what we're looking for; instead, we want to know how many sheep are left. This includes the original 17 and the additional sheep that were mentioned as dying, which doesn't make sense in this context.\n\nHowever, if we interpret \"all but 9 die\" to mean that all of the original 17 sheep die except for 9, then:\n\n- The farmer starts with 17 sheep.\n- All 17 sheep (the entire flock) die.\n- However",
+          "tokens_generated": 200,
+          "tokens_per_sec": 5.3,
+          "prompt_tokens": 36,
+          "prompt_eval_tokens_per_sec": 24.44,
+          "total_time_sec": 39.74,
+          "vram_used_mb": 7115,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "summarization",
+          "category": "Summarization",
+          "response": "Here is a 2-3 sentence summary:\n\nArtificial intelligence has transformed various industries over the past decade, including healthcare, finance, and transportation, where it has improved detection rates, trading efficiency, and navigation systems. While AI brings numerous benefits, it also raises concerns about job displacement, privacy, algorithmic bias, and the concentration of power among large tech companies. These advancements have sparked important discussions about the responsible use of AI technology.",
+          "tokens_generated": 89,
+          "tokens_per_sec": 5.27,
+          "prompt_tokens": 117,
+          "prompt_eval_tokens_per_sec": 231.49,
+          "total_time_sec": 17.75,
+          "vram_used_mb": 7117,
+          "vram_delta_mb": 2
+        },
+        {
+          "prompt_id": "creative_writing",
+          "category": "Creative",
+          "response": "Whirring machines sleep\nDarkness hides the busy heart\nMidnight's quiet reign",
+          "tokens_generated": 19,
+          "tokens_per_sec": 5.59,
+          "prompt_tokens": 23,
+          "prompt_eval_tokens_per_sec": 25.88,
+          "total_time_sec": 4.57,
+          "vram_used_mb": 7117,
+          "vram_delta_mb": 0
+        }
+      ]
+    },
+    {
+      "model": "llama3.2:latest",
+      "vram_after_load_mb": 8181,
+      "avg_tokens_per_sec": 10.38,
+      "results": [
+        {
+          "prompt_id": "swedish_knowledge",
+          "category": "Swedish",
+          "response": "Sverige har ett comprehensive välfärdsstat och ett socialt skyddsnät som täcker en stor del av befolkningens behov. Här är en kort översikt över hur systemet fungerar:\n\n**Grundläggande principer**\n\n* Välfärden är en social rättighet för alla medborgare.\n* Systemet är byggt på lika behandling och lika villkor för alla, oavsett ekonomisk eller social status.\n\n**Institutioner och tjänster**\n\n* **Socialt nätverk**: Tillhandahölls av kommuner och regioner, som erbjuder till exempel bostadsstöd, barnbidrag och rehabilitering.\n* **Försäkringskassan**: Försäkrar medborgarna för grundläggande förmåner som hälsovård, omsorg och arbetslönsskydd.\n* **Arbetsförmedlingen**: Har ansvar för att hjälpa jobseekare att hitta arbete och rehabilitering.\n\n**Finansiering**\n\n* Statens budgetering: Välfärdsstaten finansieras genom skatter och inkomsttaxer.\n* Regions- och kommunfinansiering: Kommuner och regioner har egna budgetar för att täcka de lokala behoven.\n\n**Så fungerar systemet**\n\n1. Medborgaren ansöker om tillämpbar förmån eller tjänst via det relevanta institutet (t.ex. Försäkringskassan).\n2. Institutionen utvärderar och beslutar om tillgänglighet.\n3. Om ansökan godkänds, tillhandahålls förmån eller tjänst.\n4. Förm",
+          "tokens_generated": 400,
+          "tokens_per_sec": 10.07,
+          "prompt_tokens": 49,
+          "prompt_eval_tokens_per_sec": 85.0,
+          "total_time_sec": 41.09,
+          "vram_used_mb": 8181,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "english_knowledge",
+          "category": "Knowledge",
+          "response": "TCP (Transmission Control Protocol) and UDP (User Datagram Protocol) are two fundamental protocols in networking:\n\n1. **TCP**:\n * Connection-oriented\n * Guarantees delivery of packets in the correct order\n * Errors are corrected through retransmissions\n * Slower, more reliable, but less efficient\n2. **UDP**:\n * Connectionless\n * Does not guarantee delivery or packet order\n * Errors are not corrected; instead, they're discarded\n * Faster, less reliable, but more efficient\n\nIn general, TCP is used for applications that require guaranteed delivery and reliability, such as web browsing and file transfers. UDP is often used for applications that prioritize speed over reliability, like online gaming, streaming video, or voice over IP (VoIP).",
+          "tokens_generated": 154,
+          "tokens_per_sec": 10.19,
+          "prompt_tokens": 39,
+          "prompt_eval_tokens_per_sec": 100.54,
+          "total_time_sec": 15.94,
+          "vram_used_mb": 8183,
+          "vram_delta_mb": 2
+        },
+        {
+          "prompt_id": "coding_python",
+          "category": "Coding",
+          "response": "def sieve_of_eratosthenes(n: int) -> list[int]:\n    \"\"\"\n    Finds all prime numbers up to n using the Sieve of Eratosthenes.\n\n    Args:\n        n (int): The upper limit for finding prime numbers.\n\n    Returns:\n        list[int]: A list of all prime numbers up to n.\n    \"\"\"\n\n    # Create a boolean array, prime, of size n+1\n    prime = [True] * (n + 1)\n    prime[0] = prime[1] = False\n\n    # Iterate from 2 to sqrt(n)\n    for p in range(2, int(n ** 0.5) + 1):\n        # If p is a prime number\n        if prime[p]:\n            # Mark as composite all the multiples of p\n            for i in range(p * p, n + 1, p):\n                prime[i] = False\n\n    # Return a list of all prime numbers in the range [2, n]\n    return [p for p in range(2, n + 1) if prime[p]]",
+          "tokens_generated": 229,
+          "tokens_per_sec": 10.34,
+          "prompt_tokens": 57,
+          "prompt_eval_tokens_per_sec": 204.49,
+          "total_time_sec": 22.92,
+          "vram_used_mb": 8183,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "reasoning_logic",
+          "category": "Reasoning",
+          "response": "To solve this problem, let's break it down step by step.\n\n1. The farmer initially has 17 sheep.\n2. We know that all but 9 of the sheep die, which means 9 of them survive.\n3. To find out how many sheep are left, we need to subtract the number of dead sheep from the initial total.\n4. However, since \"all but 9\" died, it's more accurate to say that 8 sheep died (since all but 9 survived, and 9 is already known to be alive).\n5. So, we'll subtract the 8 dead sheep from the initial total of 17.\n\n17 (initial total) - 8 (dead sheep) = 9\n\nTherefore, there are 9 sheep left.",
+          "tokens_generated": 159,
+          "tokens_per_sec": 10.14,
+          "prompt_tokens": 51,
+          "prompt_eval_tokens_per_sec": 87.4,
+          "total_time_sec": 16.71,
+          "vram_used_mb": 8183,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "summarization",
+          "category": "Summarization",
+          "response": "Here is a 3-sentence summary:\n\nArtificial intelligence has made significant advancements in various industries, including healthcare, finance, and transportation, where it has improved accuracy and efficiency. However, these developments also raise concerns about job displacement, privacy, algorithmic bias, and the concentration of power among large technology companies. As AI continues to transform industries, it is essential to address these issues to ensure its benefits are equitably distributed and its risks are mitigated.",
+          "tokens_generated": 93,
+          "tokens_per_sec": 10.94,
+          "prompt_tokens": 132,
+          "prompt_eval_tokens_per_sec": 387.5,
+          "total_time_sec": 9.2,
+          "vram_used_mb": 8183,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "creative_writing",
+          "category": "Creative",
+          "response": "Silent servers sleep\nCooling fans a gentle hum\nMidnight's quiet keep",
+          "tokens_generated": 18,
+          "tokens_per_sec": 10.61,
+          "prompt_tokens": 38,
+          "prompt_eval_tokens_per_sec": 104.84,
+          "total_time_sec": 2.32,
+          "vram_used_mb": 8183,
+          "vram_delta_mb": 0
+        }
+      ]
+    },
+    {
+      "model": "mistral:latest",
+      "vram_after_load_mb": 9157,
+      "avg_tokens_per_sec": 5.87,
+      "results": [
+        {
+          "prompt_id": "swedish_knowledge",
+          "category": "Swedish",
+          "response": " Det svenska välfärdsystemet är ett samhällssystem där staten tar ansvar för att tillhandahålla en rad tjänster och stödstöd, som ska garantera att alla invånare har tillgång till vissa grundläggande rättigheter och livsstandarden. Följande är några av de viktigaste delarna i det svenska välfärdsystemet:\n\n1. Skatter: Staten finansierar de flesta tjänsterna genom skattemedel från alla invånare och företag.\n2. Lönestruktur: Vissa löneområden är reglerade för att skapa jämställdhet mellan olika yrken.\n3. Arbetsmarknadspolitik: Regeringen tar stöd i arbetsmarknadspolitiken för att upprätthålla full sysselsättning och löne- och prisbalansen.\n4. Utbildningsväsende: Staten finansierar grundskolan, gymnasiet och högre utbildning och är ansvarig för att alla barn får rätt till utbildning.\n5. Socialförsäkring: Innefattar pensionsuppsparande, sjukpenningar, arbetslöshetsstöd, studiemedel och omsorgspenningar.\n6. Offentlig hälso- och sjukvård: Regeringen är ansvarig för att tillhandahålla alla medborgare med hälsovård och sjukvård, där staten finansierar stora delar av kostnaderna.\n7.",
+          "tokens_generated": 400,
+          "tokens_per_sec": 5.63,
+          "prompt_tokens": 34,
+          "prompt_eval_tokens_per_sec": 30.84,
+          "total_time_sec": 72.34,
+          "vram_used_mb": 9155,
+          "vram_delta_mb": -2
+        },
+        {
+          "prompt_id": "english_knowledge",
+          "category": "Knowledge",
+          "response": " TCP (Transmission Control Protocol) and UDP (User Datagram Protocol) are two primary transport protocols used in computer networking for establishing network connections between applications running on different computers. Here's a summary of their differences:\n\n1. Connection-Oriented vs Connectionless:\n   - TCP is connection-oriented, meaning it establishes a reliable, full-duplex connection between the sender and receiver before data transmission starts. It ensures that packets are received in the correct order without errors by using mechanisms such as sequencing, acknowledgments, and retransmission.\n   - UDP is connectionless; it does not establish a dedicated end-to-end connection for sending packets. Instead, each packet (datagram) sent with UDP travels independently across the network and may take different paths to reach its destination. There's no guarantee of packet delivery, order, or error checking in UDP.\n\n2. Packet Reliability:\n   - TCP provides reliable data transfer through the use of acknowledgments and retransmission mechanisms to ensure that packets are delivered correctly without loss or corruption.\n   - UDP packets may be lost during transmission, duplicated, or received out-of-order, as it doesn't offer error checking or retransmission features. Applications using UDP must implement their own error handling strategies for managing these issues.\n\n3. Performance:\n   - TCP offers better performance in",
+          "tokens_generated": 300,
+          "tokens_per_sec": 5.75,
+          "prompt_tokens": 20,
+          "prompt_eval_tokens_per_sec": 28.29,
+          "total_time_sec": 53.02,
+          "vram_used_mb": 9155,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "coding_python",
+          "category": "Coding",
+          "response": " Here is a Python function implementing the Sieve of Eratosthenes algorithm, complete with type hints and a docstring:\n\n```python\nfrom typing import List\n\ndef sieve_of_eratosthenes(n: int) -> List[bool]:\n    \"\"\"\n    Implementation of Sieve of Eratosthenes to find all prime numbers up to n.\n\n    Args:\n        n (int): The upper limit for finding prime numbers.\n\n    Returns:\n        A boolean list indicating if each number from 2 to n is prime or not.\n    \"\"\"\n\n    sieve = [True] * (n + 1)\n    sieve[0], sieve[1] = False, False\n\n    for i in range(2, int(n**0.5) + 1):\n        if sieve[i]:\n            for multiple in range(i*i, n+1, i):\n                sieve[multiple] = False\n\n    return sieve\n```\n\nYou can use this function to get a list of boolean values indicating whether each number up to `n` is prime or not. For example:\n\n```python\nprimes_up_to_100 = sieve_of_eratosthenes(100)\nprint(primes_up_to_100)\n```\n\nOutput:\n\n```\n[False, False, True, False, False, False, False, True, False, False, False, False, True, False, False, False, False, False, True, False, False, False, False, False, False, False, False, True, False, False, False, False, False, False, False, True, False, False, False, False, False, False, True, False, False, False, False, False, False, False, False, False, False, False, False, False, False, True]\n```",
+          "tokens_generated": 439,
+          "tokens_per_sec": 5.81,
+          "prompt_tokens": 38,
+          "prompt_eval_tokens_per_sec": 98.53,
+          "total_time_sec": 76.08,
+          "vram_used_mb": 9157,
+          "vram_delta_mb": 2
+        },
+        {
+          "prompt_id": "reasoning_logic",
+          "category": "Reasoning",
+          "response": " To solve this problem, it's helpful to understand that the phrase \"all but\" means everything except a certain number. In this case, \"all but 9\" means that every sheep (except for 9) dies. So if we start with 17 sheep and subtract the 9 that didn't die, we are left with:\n\n17 - 9 = 8 sheep\n\nTherefore, there are 8 sheep left after most of them die.",
+          "tokens_generated": 102,
+          "tokens_per_sec": 5.82,
+          "prompt_tokens": 32,
+          "prompt_eval_tokens_per_sec": 30.7,
+          "total_time_sec": 18.65,
+          "vram_used_mb": 9157,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "summarization",
+          "category": "Summarization",
+          "response": " Over the past decade, artificial intelligence (AI) has significantly impacted various sectors. In healthcare, AI systems have demonstrated cancer detection accuracy comparable to seasoned radiologists. Similarly, in finance, machine learning-driven algorithmic trading contributes substantially to daily market volumes. The transportation industry is experiencing disruption with autonomous vehicles using deep learning for navigation. While these advancements are promising, they also bring forth concerns about job displacement, privacy issues, potential biases within AI algorithms, and the potential consolidation of power among prominent tech companies.",
+          "tokens_generated": 112,
+          "tokens_per_sec": 6.12,
+          "prompt_tokens": 117,
+          "prompt_eval_tokens_per_sec": 287.49,
+          "total_time_sec": 18.76,
+          "vram_used_mb": 9157,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "creative_writing",
+          "category": "Creative",
+          "response": " Silent hum, dark halls,\n\nBinary whispers echoing,\nGuardians of data.",
+          "tokens_generated": 23,
+          "tokens_per_sec": 6.07,
+          "prompt_tokens": 17,
+          "prompt_eval_tokens_per_sec": 31.69,
+          "total_time_sec": 4.36,
+          "vram_used_mb": 9157,
+          "vram_delta_mb": 0
+        }
+      ]
+    },
+    {
+      "model": "nomic-embed-text:latest",
+      "error": "Failed to load model",
+      "results": []
+    },
+    {
+      "model": "phi4-mini:latest",
+      "vram_after_load_mb": 7861,
+      "avg_tokens_per_sec": 8.37,
+      "results": [
+        {
+          "prompt_id": "swedish_knowledge",
+          "category": "Swedish",
+          "response": "Det svenska välfärdsystemet består huvudsakligen av två primära sektorer: social trygghet (sociala tjänster) och hälso- och sjukvård.\n\n1. Social trygghet:\nSociala tjänster tillhandahålls för personer som behöver hjälp, vilket inkluderar äldreomsorgen (föräldrapenning), sjukpenning, pensionsskydd (övergångsstöd) samt stöd på grund av funktionsnedsättning eller handicap. Dessa tjänster administreras i huvudsak av kommunerna och regionalpolisen, men Arbetsgivarens Försäkringskassa för personligen ansvariga (AFKp) är den primära finansieraren.\n\n2. Hälso-och sjukvård:\nSjukvården i Sverige erbjuder gratis medicinsk vård till alla medborgare genom kommunerna och regionstjänsterna. Detta inkluderar läkemedel, vårdinstruktioner från läkar, kirurgi samt behandling vid sjukhus. Systemet styrs av Medicinskt Länsförvaltning (MLS), som förvalter de ekonomiska resurserna för varje region.\n\nBåda sektorerna finansieras starkt genom försäkringsavgifter och skatter. AFKp är en självstyrd organisation där arbetstagare och arbetsgivare bidrar med procentandelar till social trygghet, medan hälso-och sjukvård styrs på lokalsamhällets nivå.\n\nSammantaget betalar de svenska invånarna mycket mindre avgifter jämfört med andra välfärdstjänster i världen, men det är ett system som prioriterar att hålla tillgången till högkvalitativ vård och social stöd för alla medborgare.",
+          "tokens_generated": 372,
+          "tokens_per_sec": 8.54,
+          "prompt_tokens": 23,
+          "prompt_eval_tokens_per_sec": 41.58,
+          "total_time_sec": 45.16,
+          "vram_used_mb": 7863,
+          "vram_delta_mb": 2
+        },
+        {
+          "prompt_id": "english_knowledge",
+          "category": "Knowledge",
+          "response": "TCP (Transmission Control Protocol) is a connection-oriented protocol that ensures reliable, ordered delivery of data packets through acknowledgments for received segments; it's used where reliability matters more than speed.\n\nUDP (User Datagram Protocol), conversely, doesn't establish connections or wait for acknowledgment at the transport layer level and allows faster transmission but without guaranteed packet arrival order. It's suited to applications needing low latency over loss tolerance like streaming media.\n\n\nTCP ensures data packets arrive in sequence through its congestion control mechanisms; it also uses acknowledgments/corrective actions (like retransmissions) if a segment is lost.\n\nUDP doesn't guarantee delivery, ordering of segments or error checking—it’s lighter than TCP and used when minimal overhead/reliability suffices.",
+          "tokens_generated": 143,
+          "tokens_per_sec": 8.8,
+          "prompt_tokens": 16,
+          "prompt_eval_tokens_per_sec": 1.49,
+          "total_time_sec": 27.59,
+          "vram_used_mb": 7890,
+          "vram_delta_mb": 27
+        },
+        {
+          "prompt_id": "coding_python",
+          "category": "Coding",
+          "response": "Here's an implementation of finding all prime numbers up to `n` using the Sieve of Eratosthenes in Python with appropriate type hints:\n\n```python\nfrom typing import List\n\ndef sieve_of_eratosthenes(n: int) -> List[int]:\n    \"\"\"\n    Generate a list of primes up to n (inclusive) using the Sieve of Eratosthenes method.\n\n    Args:\n        n (int): The upper limit for finding prime numbers.\n    \n    Returns:\n        List[int]: A list containing all prime numbers from 2 through `n` inclusive, if any exist. Otherwise,\n               returns an empty list.\n    \"\"\"\n    # Edge case: If the number is less than 2\n    if n < 2:\n        return []\n\n    sieve = [True] * (n + 1)  # Create a boolean array of True values indexed by numbers from 0 to n\n\n    primes = []\n    \n    for p in range(2, int(n**0.5) + 1):  # Only go up the square root of `n`\n        if sieve[p]:           # If is prime\n            primes.append(p)\n            for i in range(p*p, n + 1, p):\n                sieve[i] = False   # Marking all multiples as non-prime\n\n    # Collect and return the list of found primes including numbers from 2 to `n`\n    return [p for p in range(2, n+1) if sieve[p]]\n\n# Example usage\nprint(sieve_of_eratosthenes(30))   # Output: List of prime numbers up to 30 (i.e., [2, 3, 5, 7, 11, 13, 17, 19, 23, 29])\n```\n\nThis function initializes a list with `True` values for each number from 0 through n. It then iterates over the array starting at index 2 (the first prime) and marks all multiples of found primes as non-prime by setting their corresponding indices in this list to False (`False`). Finally, it collects up numbers that are still marked as `True` into a new list which contains only those indexes representing our original input range. Note: This approach is efficient for finding smaller lists but can be memory-intensive and slow with very large values of n due to its O(n log(log n)) time complexity in practice (",
+          "tokens_generated": 500,
+          "tokens_per_sec": 8.56,
+          "prompt_tokens": 35,
+          "prompt_eval_tokens_per_sec": 93.88,
+          "total_time_sec": 60.13,
+          "vram_used_mb": 7890,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "reasoning_logic",
+          "category": "Reasoning",
+          "response": "The phrase \"all but nine\" means that there is a remainder of not less than one when the total number (of this situation) minus some subset, specifically in this case all except for those mentioned (\"not less than ones\"), equals 9.\n\nSo if we start with:\n\n1. We have initially observed at least 17 sheep.\n2. If \"all but nine\" die: we're left over with exactly these - the not-yet-dead count of which is precisely equal to how many it took for all others (including that specific one) to be accounted as dead, meaning there are still some alive.\n\nThus,\n- The initial number was 17.\n- All except \"nine ones\" died implies there's only **one sheep left**, the remaining not-yet-dead. \n\nSo we conclude exactly this:\n\n**There is precisely ONE sheep left that hasn't perished (all others have).**\n\nThe reasoning hinges upon interpreting “all but nine” as implying there are at least 9",
+          "tokens_generated": 200,
+          "tokens_per_sec": 7.62,
+          "prompt_tokens": 29,
+          "prompt_eval_tokens_per_sec": 43.0,
+          "total_time_sec": 27.65,
+          "vram_used_mb": 7894,
+          "vram_delta_mb": 4
+        },
+        {
+          "prompt_id": "summarization",
+          "category": "Summarization",
+          "response": "Artificial intelligence has led to advancements in healthcare diagnostics with machine accuracy comparable to human radiologists; it dominates finance through automated trading systems while reshaping transport via autonomous vehicles using deep learning algorithms—yet these breakthroughs prompt concerns regarding employment shifts, privacy issues, inherent biases within AI decision-making processes and the power concentration amongst major tech corporations.",
+          "tokens_generated": 66,
+          "tokens_per_sec": 8.83,
+          "prompt_tokens": 109,
+          "prompt_eval_tokens_per_sec": 290.64,
+          "total_time_sec": 8.34,
+          "vram_used_mb": 7896,
+          "vram_delta_mb": 2
+        },
+        {
+          "prompt_id": "creative_writing",
+          "category": "Creative",
+          "response": "Silent hum of cool air,  \nData streams through the quiet night—  \nServer dreams awake now.  ",
+          "tokens_generated": 22,
+          "tokens_per_sec": 7.87,
+          "prompt_tokens": 16,
+          "prompt_eval_tokens_per_sec": 41.99,
+          "total_time_sec": 3.6,
+          "vram_used_mb": 7896,
+          "vram_delta_mb": 0
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "vram_after_load_mb": 9692,
+      "avg_tokens_per_sec": 6.76,
+      "results": [
+        {
+          "prompt_id": "swedish_knowledge",
+          "category": "Swedish",
+          "response": "Svenska välfärdssystemet är en kombination av olika sociala program och tjänster som syftar till att förbättra livskvaliteten och tillhandahålla stöd för både individer och samhälle. Här är några grundläggande punkter om hur det fungerar:\n\n1. **Försäkring**:\n   - **Sjukförsäkring**: Försäkring mot sjuka läkarbesök, medicinsk behandling och vissa uttag.\n   - **Trygghetsskadaförsäkring**: Omsorg för skador och förlustar i hemmet.\n   - **Pensionsförsäkring**: Pensler till äldre folk.\n\n2. **Sociala tjänster**:\n   - **Barnvård**: Rättigheter till barnvård och omomsorg.\n   - **Omsorg för större brukare (OSS)**: Omsorg för äldre, sjuka eller vuxna som har svårigheter att själva hantera sina dagliga livsgörevor.\n   - **Fritidspolys**: Fritt tillgänglig omsorg för alla.\n\n3. **Sociala rättigheter**:\n   - **Barns skydd och rättigheter**: Säkerhet, hälsa och utbildning för barn.\n   - **Landsbygdsrättigheter**: Sköld till ålderdomar, sjuka eller vuxna som har svårigheter att samboende i samhället.\n   - **Utanlagd rättighet**: Omsorg och bistånd för äldre, sjuka eller inblandade personer.\n\n4. **Hä",
+          "tokens_generated": 400,
+          "tokens_per_sec": 5.8,
+          "prompt_tokens": 53,
+          "prompt_eval_tokens_per_sec": 66.26,
+          "total_time_sec": 70.61,
+          "vram_used_mb": 9692,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "english_knowledge",
+          "category": "Knowledge",
+          "response": "TCP (Transmission Control Protocol) is a connection-oriented protocol that ensures reliable data transfer with error checking and flow control. It's slower but more secure, suitable for applications requiring accuracy, like email or web browsing.\n\nUDP (User Datagram Protocol) is a connectionless protocol that delivers data in packets without ensuring delivery or order. It's faster but less reliable, making it ideal for real-time applications like streaming video or online gaming where minor errors are acceptable.",
+          "tokens_generated": 91,
+          "tokens_per_sec": 6.63,
+          "prompt_tokens": 43,
+          "prompt_eval_tokens_per_sec": 73.82,
+          "total_time_sec": 14.65,
+          "vram_used_mb": 9694,
+          "vram_delta_mb": 2
+        },
+        {
+          "prompt_id": "coding_python",
+          "category": "Coding",
+          "response": "```python\nfrom typing import List\n\ndef sieve_of_eratosthenes(n: int) -> List[int]:\n    \"\"\"\n    Generate a list of all prime numbers less than or equal to n using the Sieve of Eratosthenes algorithm.\n\n    Parameters:\n    n (int): The upper limit (inclusive) for finding prime numbers.\n\n    Returns:\n    List[int]: A list containing all prime numbers less than or equal to n.\n    \"\"\"\n    if n < 2:\n        return []\n\n    # Initialize a boolean array \"prime[0..n]\" and set all entries it as true.\n    # A value in prime[i] will finally be false if i is Not a prime, else true.\n    prime = [True for _ in range(n + 1)]\n    p = 2\n    while (p * p <= n):\n        # If prime[p] is not changed, then it is a prime\n        if (prime[p] == True):\n            # Updating all multiples of p to false indicating they are non-prime\n            for i in range(p * p, n + 1, p):\n                prime[i] = False\n        p += 1\n\n    # Collecting all prime numbers\n    prime_numbers = [p for p in range(2, n) if prime[p]]\n    return prime_numbers\n```",
+          "tokens_generated": 279,
+          "tokens_per_sec": 6.99,
+          "prompt_tokens": 61,
+          "prompt_eval_tokens_per_sec": 159.1,
+          "total_time_sec": 40.93,
+          "vram_used_mb": 9696,
+          "vram_delta_mb": 2
+        },
+        {
+          "prompt_id": "reasoning_logic",
+          "category": "Reasoning",
+          "response": "To determine how many sheep the farmer has left after some of them died, we can follow these steps:\n\n1. **Identify the total number of sheep initially**: The farmer starts with 17 sheep.\n\n2. **Determine how many sheep die**: We are told that all but 9 die. This means that \\( 17 - 9 = 8 \\) sheep die.\n\n3. **Calculate the remaining number of sheep**:\n   - Start with the initial total: 17\n   - Subtract the number of sheep that died: \\( 17 - 8 = 9 \\)\n\nSo, after all but 9 of the sheep die, the farmer has \\( 9 \\) sheep left.",
+          "tokens_generated": 149,
+          "tokens_per_sec": 7.22,
+          "prompt_tokens": 56,
+          "prompt_eval_tokens_per_sec": 195.58,
+          "total_time_sec": 21.35,
+          "vram_used_mb": 9696,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "summarization",
+          "category": "Summarization",
+          "response": "Artificial intelligence has dramatically reshaped various industries over the past decade, enhancing healthcare through advanced cancer detection systems, driving financial markets with algorithmic trading, and transforming transportation with autonomous vehicles. However, these technological advancements also pose significant challenges, including concerns about job displacement, privacy issues, algorithmic bias, and the potential for increased market power in the hands of a few large technology companies.",
+          "tokens_generated": 78,
+          "tokens_per_sec": 7.71,
+          "prompt_tokens": 136,
+          "prompt_eval_tokens_per_sec": 296.25,
+          "total_time_sec": 10.89,
+          "vram_used_mb": 9696,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "creative_writing",
+          "category": "Creative",
+          "response": "Server hums in the dark,\nData flows through digital veins—\nSilence, then soft beeps.",
+          "tokens_generated": 23,
+          "tokens_per_sec": 6.19,
+          "prompt_tokens": 42,
+          "prompt_eval_tokens_per_sec": 74.92,
+          "total_time_sec": 4.52,
+          "vram_used_mb": 9696,
+          "vram_delta_mb": 0
+        }
+      ]
+    },
+    {
+      "model": "qwen3.5:4b",
+      "vram_after_load_mb": 11470,
+      "avg_tokens_per_sec": 7.7,
+      "results": [
+        {
+          "prompt_id": "swedish_knowledge",
+          "category": "Swedish",
+          "response": "",
+          "tokens_generated": 400,
+          "tokens_per_sec": 7.55,
+          "prompt_tokens": 32,
+          "prompt_eval_tokens_per_sec": 84.67,
+          "total_time_sec": 53.98,
+          "vram_used_mb": 11470,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "english_knowledge",
+          "category": "Knowledge",
+          "response": "",
+          "tokens_generated": 300,
+          "tokens_per_sec": 7.58,
+          "prompt_tokens": 24,
+          "prompt_eval_tokens_per_sec": 51.07,
+          "total_time_sec": 40.58,
+          "vram_used_mb": 11470,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "coding_python",
+          "category": "Coding",
+          "response": "",
+          "tokens_generated": 500,
+          "tokens_per_sec": 7.66,
+          "prompt_tokens": 42,
+          "prompt_eval_tokens_per_sec": 95.57,
+          "total_time_sec": 66.38,
+          "vram_used_mb": 11470,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "reasoning_logic",
+          "category": "Reasoning",
+          "response": "",
+          "tokens_generated": 200,
+          "tokens_per_sec": 7.83,
+          "prompt_tokens": 37,
+          "prompt_eval_tokens_per_sec": 87.73,
+          "total_time_sec": 26.46,
+          "vram_used_mb": 11470,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "summarization",
+          "category": "Summarization",
+          "response": "",
+          "tokens_generated": 200,
+          "tokens_per_sec": 7.9,
+          "prompt_tokens": 118,
+          "prompt_eval_tokens_per_sec": 247.38,
+          "total_time_sec": 26.27,
+          "vram_used_mb": 11470,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "creative_writing",
+          "category": "Creative",
+          "response": "",
+          "tokens_generated": 100,
+          "tokens_per_sec": 7.67,
+          "prompt_tokens": 23,
+          "prompt_eval_tokens_per_sec": 49.84,
+          "total_time_sec": 13.89,
+          "vram_used_mb": 11470,
+          "vram_delta_mb": 0
+        }
+      ]
+    },
+    {
+      "model": "qwen3.5:latest",
+      "vram_after_load_mb": 11384,
+      "avg_tokens_per_sec": 4.51,
+      "results": [
+        {
+          "prompt_id": "swedish_knowledge",
+          "category": "Swedish",
+          "response": "",
+          "tokens_generated": 400,
+          "tokens_per_sec": 4.43,
+          "prompt_tokens": 32,
+          "prompt_eval_tokens_per_sec": 61.5,
+          "total_time_sec": 91.5,
+          "vram_used_mb": 11384,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "english_knowledge",
+          "category": "Knowledge",
+          "response": "",
+          "tokens_generated": 300,
+          "tokens_per_sec": 4.56,
+          "prompt_tokens": 24,
+          "prompt_eval_tokens_per_sec": 27.31,
+          "total_time_sec": 67.2,
+          "vram_used_mb": 11384,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "coding_python",
+          "category": "Coding",
+          "response": "```python\nfrom typing import List, Iterable\n\ndef sieve_of_eratosthenes(n: int) -> List[int]:\n    \"\"\"\n    Find all prime numbers up to and including n using the Sieve of Eratosthenes algorithm.\n\n    Args:\n        n (int): The upper bound for finding prime numbers. Must be a non-negative integer.\n\n    Returns:\n        List[int]: A list of all prime numbers less than or equal to n.\n\n    Raises:\n        TypeError: If n is not an integer.\n        ValueError: If n is less than 0.\n    \"\"\"\n    if not isinstance(n, int):\n        raise TypeError(\"Input must be an integer.\")\n    if n < 0:\n        raise ValueError(\"Input must be non-negative.\")\n    \n    if n < 2:\n        return []\n    \n    # Initialize boolean array where index is the number and True means the number is potentially prime\n    is_prime = [True] * (n + 1)\n    is_prime[0] = is_prime[1] = False  # 0 and 1 are not primes\n    \n    # Iterate from 2 up to sqrt(n)\n    for i in range(2, int(n ** 0.5) + 1):\n        if is_prime[i]:\n            # Mark all multiples of i starting from i*i\n            for multiple in range(i * i, n + 1, i):\n                is_prime[multiple] = False\n    \n    # Collect all numbers still marked as",
+          "tokens_generated": 500,
+          "tokens_per_sec": 4.46,
+          "prompt_tokens": 42,
+          "prompt_eval_tokens_per_sec": 51.14,
+          "total_time_sec": 113.49,
+          "vram_used_mb": 11384,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "reasoning_logic",
+          "category": "Reasoning",
+          "response": "",
+          "tokens_generated": 200,
+          "tokens_per_sec": 4.56,
+          "prompt_tokens": 37,
+          "prompt_eval_tokens_per_sec": 69.12,
+          "total_time_sec": 44.89,
+          "vram_used_mb": 11384,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "summarization",
+          "category": "Summarization",
+          "response": "",
+          "tokens_generated": 200,
+          "tokens_per_sec": 4.59,
+          "prompt_tokens": 118,
+          "prompt_eval_tokens_per_sec": 195.79,
+          "total_time_sec": 44.66,
+          "vram_used_mb": 11384,
+          "vram_delta_mb": 0
+        },
+        {
+          "prompt_id": "creative_writing",
+          "category": "Creative",
+          "response": "",
+          "tokens_generated": 100,
+          "tokens_per_sec": 4.45,
+          "prompt_tokens": 23,
+          "prompt_eval_tokens_per_sec": 26.13,
+          "total_time_sec": 23.78,
+          "vram_used_mb": 11384,
+          "vram_delta_mb": 0
+        }
+      ]
+    }
+  ]
+}
