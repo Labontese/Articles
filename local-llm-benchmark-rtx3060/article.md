@@ -2,7 +2,7 @@
 
 *Benchmarking local AI models on an RTX 3060 with 12GB VRAM, so you don't have to.*
 
-*Tested April 3-4, 2026 | Ollama 0.18.0 | All models at default quantization*
+*Tested April 3-4, 2026 | Ollama 0.20.2 | All models at default quantization*
 
 ![9 glass sheep surrounding an NVIDIA RTX graphics card on a wooden table](images/cover.png)
 *How many sheep do you see? The right answer reveals more about AI than you'd think.*
@@ -11,13 +11,13 @@
 
 A farmer has 17 sheep. All but 9 die. How many are left?
 
-If you answered 8, congratulations: you reason like Mistral 7B. If you answered 1, you think like Phi-4 Mini. Both are wrong. The answer is 9.
+If you answered 8, congratulations: you reason like Mistral 7B did on our first run. If you answered 1, you think like Phi-4 Mini. Both are wrong. The answer is 9.
 
-This single question turned out to be the most revealing test in my entire benchmark. Two of nine models failed it, and how the others solved it revealed fundamental differences in how local LLMs actually think.
+This single question turned out to be the most revealing test in my entire benchmark. On our first run (Ollama 0.18.0), two of nine models failed it. After upgrading to Ollama 0.20.2, all nine got it right — but how they solved it still revealed fundamental differences in how local LLMs think.
 
-I ran 9 open-source models through 6 standardized tasks on an NVIDIA RTX 3060 (12GB VRAM) using Ollama 0.18.0. No cloud APIs. No enterprise hardware. Just a regular gaming GPU and a Python script.
+I ran 9 open-source models through 6 standardized tasks on an NVIDIA RTX 3060 (12GB VRAM) using Ollama. No cloud APIs. No enterprise hardware. Just a regular gaming GPU and a Python script.
 
-The results surprised me.
+The results surprised me — twice. First because of the quality gaps between models. Then because a simple runtime update changed the performance landscape completely.
 
 ---
 
@@ -42,29 +42,47 @@ All models used Ollama's default quantization (typically Q4_K_M). Thinking model
 
 ## The Results
 
-Here's how they ranked overall, from best to worst:
+Here's how they ranked overall on Ollama 0.20.2, from best to worst:
 
-- **Gemma 3 12B** — 3.8 tok/s, 11.2 GB VRAM. Best quality across the board. Correct logic, clean code, natural Swedish, perfect haiku. Slowest model in the test.
-- **Qwen 3.5 8B** — 4.2 tok/s, 11.5 GB VRAM. Excellent code, deep reasoning in its thinking field, but timed out on the Swedish test because it spent too long thinking.
-- **DeepSeek-R1 8B** — 4.8 tok/s, 11.1 GB VRAM. Best TCP/UDP answer (formatted comparison table), correct logic, good Swedish. Strong all-rounder among thinking models.
-- **Qwen 3.5 4B** — 8.4 tok/s, 11.5 GB VRAM. Impressively capable for its size. Correct logic and good code. Some output got eaten by the thinking budget.
-- **Llama 3.2 3B** — 10.4 tok/s, 8.2 GB VRAM. Nearly 3x faster than Gemma. Correct logic, decent code with type hints. Swedish has grammatical errors but is understandable.
-- **Qwen 2.5 Coder 7B** — 6.8 tok/s, 9.7 GB VRAM. Best code structure, but ironically has an off-by-one bug in the Sieve implementation. Swedish output was nonsense.
-- **Llama 3.1 8B** — 5.4 tok/s, 7.1 GB VRAM. Solid but unremarkable. Correct logic but confusing reasoning. Verbose code with examples.
-- **Mistral 7B** — 5.9 tok/s, 9.2 GB VRAM. Failed the logic test (answered 8). Returned a boolean array instead of integers in the code test. Not best at anything.
-- **Phi-4 Mini 3.8B** — 8.4 tok/s, 7.9 GB VRAM. Fast but dangerously unreliable. Answered 1 on the logic test with complete confidence. Invented Swedish institutions that don't exist.
+- **Qwen 3.5 4B** — 63.5 tok/s, 11.1 GB VRAM. Fastest model by a massive margin. A thinking model that reasons internally. Correct logic and good code, but some visible output gets consumed by the thinking budget.
+- **Qwen 2.5 Coder 7B** — 30.1 tok/s, 9.6 GB VRAM. Second fastest. Best code structure, but ironically has an off-by-one bug in the Sieve implementation. Swedish output was nonsense.
+- **Llama 3.2 3B** — 12.9 tok/s, 8.2 GB VRAM. Best speed-to-quality ratio among standard models. Correct logic, decent code. Swedish has grammatical errors but is understandable.
+- **Mistral 7B** — 11.7 tok/s, 9.4 GB VRAM. Doubled its speed from 0.18.0. Now answers the logic test correctly. Still not best at anything specific.
+- **Phi-4 Mini 3.8B** — 9.3 tok/s, 7.9 GB VRAM. Lands on correct answers more often now, but reasoning is still garbled. Invented Swedish institutions that don't exist.
+- **Qwen 3.5 8B** — 9.3 tok/s, 11.4 GB VRAM. Excellent code, deep reasoning. More than doubled speed from 0.18.0. Some output lost to thinking budget.
+- **Gemma 3 12B** — 5.5 tok/s, 11.6 GB VRAM. Still the quality king. Best Swedish, cleanest code, perfect haiku. 45% faster than before but still the slowest standard model.
+- **Llama 3.1 8B** — 4.7 tok/s, 7.1 GB VRAM. Solid but unremarkable. Lowest VRAM usage of any 8B model.
+- **DeepSeek-R1 8B** — 4.5 tok/s, 8.1 GB VRAM. Best TCP/UDP answer (formatted comparison table), good Swedish. Deep reasoning but slowest overall.
 
 ---
 
 ## The Five Big Takeaways
 
-### 1. Gemma 3 is the quality king, but you'll wait for it
+### 1. Your Ollama version matters more than your model choice
 
-At 3.8 tokens per second, Gemma 3 12B is the slowest model I tested. It's also the only one that aced every single category. Its Swedish was natural and structured. Its code was clean and minimal. Its haiku had perfect 5-7-5 syllable count. Its logic reasoning was clear and direct.
+The single biggest finding in this benchmark wasn't about models — it was about the runtime. Upgrading from Ollama 0.18.0 to 0.20.2 transformed the performance landscape:
 
-If you need the best answer and don't mind waiting 30-60 seconds, Gemma 3 is the model to run locally.
+| Model | 0.18.0 | 0.20.2 | Change |
+|-------|--------|--------|--------|
+| Qwen 3.5 4B | 8.4 tok/s | 63.5 tok/s | **+656%** |
+| Qwen 2.5 Coder 7B | 6.8 tok/s | 30.1 tok/s | **+343%** |
+| Mistral 7B | 5.9 tok/s | 11.7 tok/s | **+98%** |
+| Qwen 3.5 8B | 4.2 tok/s | 9.3 tok/s | **+121%** |
+| Gemma 3 12B | 3.8 tok/s | 5.5 tok/s | **+45%** |
+| Llama 3.2 3B | 10.4 tok/s | 12.9 tok/s | +24% |
+| Phi-4 Mini | 8.4 tok/s | 9.3 tok/s | +11% |
 
-### 2. Thinking models are impressive but demanding
+Qwen 3.5 4B went from 8.4 to 63.5 tokens per second — a 7.5x improvement. Qwen 2.5 Coder jumped from 6.8 to 30.1. These aren't marginal gains; they suggest Ollama 0.20 dramatically improved support for the Qwen architecture specifically.
+
+The lesson: before benchmarking models, make sure your runtime is up to date. A version bump gave me bigger speed gains than switching between most models.
+
+### 2. Gemma 3 is still the quality king
+
+Even at 5.5 tokens per second (up from 3.8), Gemma 3 12B remains the slowest practical model. It's also still the only one that aces every category. Its Swedish was natural and structured. Its code was clean and minimal. Its haiku had perfect 5-7-5 syllable count. Its logic reasoning was clear and direct.
+
+If you need the best answer and can wait 15-30 seconds, Gemma 3 is the model to run locally.
+
+### 3. Thinking models are impressive but demanding
 
 Three models in my test (DeepSeek-R1, Qwen 3.5 4B, and Qwen 3.5 8B) are reasoning models that think internally before responding. They work fundamentally differently from standard models.
 
@@ -74,23 +92,17 @@ When Qwen 3.5 4B encountered the sheep riddle, its internal thinking field conta
 
 It questioned itself, considered alternative interpretations, and landed on the correct answer. No standard model did this.
 
-The catch: thinking models need 4-5x more tokens than standard models. If you set a 200-token limit, 180 might go to internal reasoning with only 20 left for the visible response. Qwen 3.5 8B actually timed out on the Swedish test because it spent over 3 minutes thinking before it could start responding.
+The catch: thinking models need 4-5x more tokens than standard models. If you set a 200-token limit, 180 might go to internal reasoning with only 20 left for the visible response. I initially got blank responses from all three thinking models. It took two rounds of debugging to discover that the thinking process was consuming the entire token budget before the model could produce any visible output.
 
-Configure them with generous token budgets, or you'll get empty responses and wonder what went wrong. I initially got blank responses from all three thinking models. It took two rounds of debugging to discover that the thinking process was consuming the entire token budget before the model could produce any visible output.
+And here's the VRAM surprise: Qwen 3.5 4B (4 billion parameters) consumed more VRAM than Gemma 3 12B (12 billion parameters). Thinking models maintain extra context for their internal reasoning chains. Parameter count is a poor predictor of VRAM usage.
 
-### 3. Llama 3.2 3B is the best bang for your VRAM
+### 4. Phi-4 Mini gets the answer right but can't explain why
 
-At 10.4 tokens per second, Llama 3.2 3B is nearly three times faster than Gemma 3. It uses only 8.2 GB of VRAM. And it answered the logic question correctly.
+On Ollama 0.18.0, Phi-4 Mini answered "1 sheep" with full confidence. After updating to 0.20.2, it now answers 9 — correct! But its reasoning is still garbled: it says things like "there is one less than every other number" and "none minus nothing" before stumbling onto the right answer.
 
-Its Swedish has errors ("comprehensive välfärdsstat", "jobseekare"), and its creative output is simpler. But for prototyping, chatbots, and quick iterations, nothing in my test beats its speed-to-quality ratio.
+It also still invents Swedish institutions that don't exist: "AFKp", "MLS", "regionalpolisen." If you didn't know better, you'd believe it.
 
-### 4. Phi-4 Mini is dangerously confident when wrong
-
-This is the model that answered "1 sheep" on the logic test. Not because it didn't try, but because it constructed an elaborate, confident, and entirely wrong chain of reasoning.
-
-It also invented Swedish government agencies that don't exist: "AFKp", "MLS", "regionalpolisen." If you didn't know better, you'd believe it.
-
-Fast models that hallucinate with confidence are worse than slow models that hedge. Phi-4 Mini is useful for code generation (it scored well there) but should not be trusted for factual or logical tasks without verification.
+Phi-4 Mini is useful for code generation (it scores well there), but its reasoning process is unreliable even when the final answer happens to be correct. Treat its output as a draft, not a source of truth.
 
 ### 5. The code specialist had a bug in its code
 
@@ -102,16 +114,20 @@ Don't trust any model's code output without testing it. Not even the ones design
 
 ---
 
-## The Logic Test That Broke Two Models
+## The Logic Test: Version Matters
 
 "A farmer has 17 sheep. All but 9 die. How many sheep are left?"
 
-Seven of nine models answered correctly (9). The two failures are instructive:
+On Ollama 0.18.0, seven of nine models answered correctly. On 0.20.2, all nine got it right — but the quality of reasoning varied enormously:
 
-- **Mistral 7B** answered 8. It interpreted "all but 9" as a subtraction problem: 17 minus 9 equals 8. A classic misparse of English idiom.
-- **Phi-4 Mini** answered 1. Its reasoning spiraled into incoherence, redefining "all but nine" as meaning only one survivor. It then stated this conclusion with full confidence.
+- **Gemma 3 12B** — Clear, direct: "All but 9 die means 9 did not die. Answer: 9."
+- **Qwen 3.5 4B** — Analyzed whether the question was a trick, considered multiple interpretations, then concluded 9. (Visible only in thinking field.)
+- **DeepSeek-R1 8B** — Formal set-theory reasoning: "Let A be the set of sheep that die..." Correct but overengineered.
+- **Mistral 7B** — Now correct (was wrong on 0.18.0). Clear explanation.
+- **Phi-4 Mini** — Now correct (was wrong on 0.18.0). But reasoning includes nonsense phrases like "none minus nothing" before landing on 9.
+- **Llama 3.2 3B** — Correct with step-by-step subtraction.
 
-The thinking models had the most thorough reasoning. Qwen 3.5 4B even analyzed whether the question might be a trick, considered multiple interpretations, and systematically eliminated alternatives before answering.
+The fact that a runtime update fixed two models' logic failures suggests that inference configuration (not just model weights) affects reasoning quality.
 
 ---
 
@@ -131,22 +147,19 @@ If non-English output matters to you, your options are Gemma 3 or DeepSeek-R1. E
 
 ## VRAM: Size Isn't Everything
 
-One of the most surprising findings: Qwen 3.5 4B (a 4-billion parameter model) consumed more VRAM than Gemma 3 12B (a 12-billion parameter model). Both sat at roughly 11.5 GB and 11.2 GB respectively.
-
-The reason is that thinking models maintain extra context for their internal reasoning chains. The lesson: parameter count is a poor predictor of VRAM usage. Quantization strategy and model architecture matter more.
-
 Here's the VRAM lineup from most to least:
 
-- Qwen 3.5 4B and 8B: 11.5 GB
-- Gemma 3 12B: 11.2 GB
-- DeepSeek-R1 8B: 11.1 GB
-- Qwen 2.5 Coder 7B: 9.7 GB
-- Mistral 7B: 9.2 GB
+- Gemma 3 12B: 11.6 GB
+- Qwen 3.5 8B: 11.4 GB
+- Qwen 3.5 4B: 11.1 GB
+- Qwen 2.5 Coder 7B: 9.6 GB
+- Mistral 7B: 9.4 GB
 - Llama 3.2 3B: 8.2 GB
+- DeepSeek-R1 8B: 8.1 GB
 - Phi-4 Mini 3.8B: 7.9 GB
 - Llama 3.1 8B: 7.1 GB
 
-Every model in my test fit within 12 GB. But the top-performing ones barely fit, leaving almost no headroom.
+Every model fit within 12 GB. But the top-performing ones barely fit, leaving almost no headroom.
 
 ---
 
@@ -169,15 +182,17 @@ NIM's TensorRT-LLM optimization is genuinely faster. But its ecosystem assumes y
 
 ## Quick Recommendations
 
-**Best quality, no compromises:** Gemma 3 12B. Accept the 3.8 tok/s.
+**Best quality, no compromises:** Gemma 3 12B. Accept the 5.5 tok/s.
 
-**Best reasoning depth:** DeepSeek-R1 8B. Good Swedish, correct logic, thorough thinking. Give it extra tokens.
+**Fastest capable model:** Qwen 3.5 4B. 63.5 tok/s with correct reasoning. Configure generous token limits.
 
-**Best speed-to-quality ratio:** Llama 3.2 3B. 10 tok/s with correct logic and usable output.
+**Best speed-to-quality for standard models:** Llama 3.2 3B. 12.9 tok/s with correct logic and usable output.
 
-**Best for code:** Gemma 3 12B or Qwen 3.5 8B. But always test the output. The "Coder" model had a bug.
+**Best reasoning depth:** DeepSeek-R1 8B. Good Swedish, thorough thinking. Slowest but deepest.
 
-**Avoid for factual/logical work:** Phi-4 Mini (hallucinates with confidence) and Mistral 7B (fails at logic and code, not best at anything).
+**Best for code:** Qwen 2.5 Coder 7B at 30 tok/s for speed, Gemma 3 12B for correctness. But always test the output — the "Coder" model had a bug.
+
+**Update your runtime:** Ollama 0.20.2 gave bigger speed gains than switching models. Update before benchmarking.
 
 *To use any of these models with a ChatGPT-like interface, check out [Open WebUI](https://github.com/open-webui/open-webui) — it connects directly to Ollama.*
 
@@ -193,7 +208,7 @@ These are all worth exploring, but that's a different article.
 
 ## Method
 
-- **Runtime:** Ollama 0.18.0
+- **Runtime:** Ollama 0.20.2 (initial run on 0.18.0 for comparison)
 - **GPU:** NVIDIA GeForce RTX 3060, 12 GB VRAM
 - **Measurement:** Ollama's built-in `eval_count` and `eval_duration` for exact tok/s. VRAM via `nvidia-smi`.
 - **Quantization:** Standard Ollama defaults (typically Q4_K_M)

@@ -5,15 +5,15 @@
 
 En bonde har 17 får. Alla utom 9 dör. Hur många är kvar?
 
-Svarade du 8? Då resonerar du som Mistral 7B.
+Svarade du 8? Då resonerar du som Mistral 7B (i sin första version).
 Svarade du 1? Då tänker du som Phi-4 Mini.
 Båda har fel. Svaret är 9.
 
-Den här enkla frågan blev det mest avslöjande enskilda testet i hela benchmarken. Två av nio modeller misslyckades, och HUR de andra löste den visade fundamentala skillnader i hur AI-modeller faktiskt resonerar.
+Den här enkla frågan blev det mest avslöjande enskilda testet i hela benchmarken. På vår första körning misslyckades två av nio modeller. Efter en uppdatering av Ollama klarade alla nio — men skillnaderna i HUR de resonerade var enorma.
 
 ---
 
-*Testat 3-4 april 2026 | Ollama 0.18.0 | RTX 3060 12GB*
+*Testat 3-4 april 2026 | Ollama 0.20.2 | RTX 3060 12GB*
 
 Jag körde 9 open source-modeller genom 6 standardiserade uppgifter på ett NVIDIA RTX 3060 (12GB VRAM) med Ollama. Inga moln-API:er. Ingen enterprise-hårdvara. Bara ett vanligt gamingkort och ett Python-script.
 
@@ -27,45 +27,56 @@ Testerna:
 
 ---
 
+Den största överraskningen? Det var inte vilken modell som var bäst.
+
+**Det var att en uppdatering av Ollama (0.18.0 → 0.20.2) gav större prestandavinster än att byta modell.**
+
+Qwen 3.5 4B: 8,4 → **63,5 tok/s** (+656%)
+Qwen 2.5 Coder: 6,8 → **30,1 tok/s** (+343%)
+Mistral 7B: 5,9 → **11,7 tok/s** (+98%)
+Gemma 3 12B: 3,8 → **5,5 tok/s** (+45%)
+
+Innan du benchmarkar modeller — uppdatera din runtime.
+
+---
+
 Här är de fem viktigaste lärdomarna:
 
-**1. Gemma 3 12B vinner allt, men du får vänta.**
+**1. Gemma 3 12B är fortfarande kvalitetskungen.**
 
-3,8 tokens per sekund. Långsammast i testet. Men enda modellen som klarade ALLA kategorier felfritt. Naturlig svenska, ren kod, korrekt logik, perfekt haiku med 5-7-5 stavelser.
+5,5 tokens per sekund. Fortfarande långsammast. Men enda modellen som klarade ALLA kategorier felfritt. Naturlig svenska, ren kod, korrekt logik, perfekt haiku med 5-7-5 stavelser.
 
-Vill du ha bäst kvalitet lokalt? Gemma 3. Acceptera att det tar 30-60 sekunder per svar.
+Vill du ha bäst kvalitet lokalt? Gemma 3. Acceptera 15-30 sekunders väntan.
 
-**2. Thinking-modeller imponerar, men kräver konfiguration.**
+**2. Qwen 3.5 4B blev en raket.**
 
-DeepSeek-R1, Qwen 3.5 4B och Qwen 3.5 8B är "reasoning-modeller" som tänker internt innan de svarar.
+63,5 tok/s. Från medelmåttig till snabbast i testet — 5x snabbare än Gemma 3, 10x snabbare än DeepSeek-R1. Och det är en thinking-modell som resonerar internt.
 
-När Qwen 3.5 4B fick fårfrågan stod det i dess interna tänkande:
+När den fick fårfrågan stod det i dess interna tänkande:
 
 > "Vänta, finns det en fälla? Vissa versioner av den här frågan har 'Alla utom en överlever'... Syftar 'alla' på bondens får eller alla får i världen?"
 
 Den ifrågasatte sig själv. Ingen standardmodell gjorde det.
 
-Haken: de behöver 4-5x fler tokens. Sätter du en gräns på 200 tokens kan 180 gå till internt resonemang med bara 20 kvar till det synliga svaret. Jag fick initialt tomma svar från alla tre och behövde två omgångar felsökning för att förstå varför.
-
 Överraskande nog: Qwen 3.5 4B (4 miljarder parametrar) äter mer VRAM än Gemma 3 12B (12 miljarder parametrar). Thinking-modeller lagrar extra kontext för sitt interna resonemang.
 
-**3. Llama 3.2 3B ger mest valuta för pengarna.**
+**3. Thinking-modeller kräver konfiguration.**
 
-10,4 tokens per sekund. Nästan 3x snabbare än Gemma 3. Korrekt logik. Bara 8,2 GB VRAM.
+Sätter du en gräns på 200 tokens kan 180 gå till internt resonemang med bara 20 kvar till det synliga svaret. Jag fick initialt tomma svar från alla tre thinking-modeller och behövde två omgångar felsökning för att förstå varför.
 
-Svenskan har fel ("comprehensive välfärdsstat"), men för prototyper och snabba iterationer slår inget dess balans mellan hastighet och kvalitet.
+Ge dem generösa token-budgetar, annars får du tomma svar.
 
-**4. Phi-4 Mini är farligt självsäker när den har fel.**
+**4. Phi-4 Mini svarar rätt nu men kan fortfarande inte förklara varför.**
 
-Den svarade "1 får" med fullständigt självförtroende och ett utförligt men helt felaktigt resonemang.
+Efter uppdateringen svarar den 9 (rätt!). Men resonemanget innehåller fortfarande nonsens som "none minus nothing" innan den snubblar fram till rätt svar.
 
-Den hittade också på svenska myndigheter som inte existerar: "AFKp", "MLS", "regionalpolisen." Vet man inte bättre låter det trovärdigt.
+Den hittar fortfarande på svenska myndigheter: "AFKp", "MLS", "regionalpolisen." Vet man inte bättre låter det trovärdigt.
 
-Snabba modeller som hallucinerar med självförtroende är farligare än långsamma modeller som tvekar.
+Använd den för kodgenerering. Lita inte på den för fakta.
 
 **5. Kodspecialisten hade en bugg i sin kod.**
 
-Qwen 2.5 Coder 7B, modellen specifikt tränad för kodgenerering, skrev `range(2, n)` istället för `range(2, n + 1)`. Den missar alltså det sista primtalet om n själv är ett primtal.
+Qwen 2.5 Coder 7B (nu blixtsnabb på 30 tok/s) skrev `range(2, n)` istället för `range(2, n + 1)`. Den missar alltså det sista primtalet om n själv är ett primtal.
 
 Llama 3.2 med sina 3 miljarder parametrar fick det rätt.
 
@@ -75,14 +86,10 @@ Lita aldrig på en modells kodsvar utan att testa det. Inte ens kodmodellerna.
 
 **Jag testade även NVIDIA NIM. Det funkade inte.**
 
-NVIDIA marknadsför NIM som snabbare alternativ till Ollama med TensorRT-optimering. Jag försökte köra det på samma RTX 3060.
-
-Det kom aldrig förbi laddningsskärmen.
-
-NIM klassar consumer-GPU:er (GeForce RTX) som "non-free" och blockerar dem. Även med workarounds: på Windows delar drivrutinen VRAM mellan skrivbord och compute, så NIM såg bara 7 av 12 GB som "ledigt."
+NIM klassar consumer-GPU:er (GeForce RTX) som "non-free" och blockerar dem. På Windows delar drivrutinen VRAM mellan skrivbord och compute, så NIM såg bara 7 av 12 GB som "ledigt."
 
 Ollama: vilken GPU som helst, alla OS, 30 sekunder till första prompten.
-NIM: kräver datacenter-GPU (A100/H100), NGC-konto, Docker-login, licensgodkännande. Gav aldrig ett enda svar på min setup.
+NIM: kräver datacenter-GPU (A100/H100), NGC-konto, Docker-login, licensgodkännande. Gav aldrig ett enda svar.
 
 NIM:s optimering ÄR snabbare. Men ekosystemet förutsätter att du har en A100 med 80 GB VRAM, inte ett gamingkort delat med Windows.
 
@@ -90,11 +97,11 @@ NIM:s optimering ÄR snabbare. Men ekosystemet förutsätter att du har en A100 
 
 **Snabba rekommendationer:**
 
-Bäst kvalitet: Gemma 3 12B
-Bäst resonemang: DeepSeek-R1 8B
-Bäst hastighet/kvalitet: Llama 3.2 3B
-Bäst för kod: Gemma 3 12B eller Qwen 3.5 8B
-Undvik: Phi-4 Mini (hallucinerar) och Mistral 7B (inte bäst på något)
+Bäst kvalitet: Gemma 3 12B (5,5 tok/s)
+Snabbast med resonemang: Qwen 3.5 4B (63,5 tok/s)
+Bäst balans: Llama 3.2 3B (12,9 tok/s)
+Bäst för kod: Qwen 2.5 Coder (30 tok/s) för hastighet, Gemma 3 för korrekthet
+Viktigast: **Uppdatera Ollama först.**
 
 Vill du använda modellerna med ett ChatGPT-liknande gränssnitt? Kolla in Open WebUI (github.com/open-webui/open-webui) — det kopplas direkt till Ollama.
 
