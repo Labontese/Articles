@@ -1,6 +1,7 @@
 # Jag testade 9 lokala AI-modeller på ett vanligt grafikkort. Här är vad som faktiskt fungerar.
 
-*Bildtext: Hur många får ser du? Rätt svar avslöjar mer om AI än du tror.*
+![9 glasfår omringar ett NVIDIA RTX-grafikkort på ett träbord](images/cover.png)
+*Hur många får ser du? Rätt svar avslöjar mer om AI än du tror.*
 
 Den snabbaste modellen i mitt test producerade 63,5 tokens per sekund. Det är snabbare än de flesta skriver. En thinking-modell med 4 miljarder parametrar, helt lokalt på ett vanligt gamingkort.
 
