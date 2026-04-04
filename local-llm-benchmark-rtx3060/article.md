@@ -4,6 +4,9 @@
 
 *Tested April 3-4, 2026 | Ollama 0.18.0 | All models at default quantization*
 
+![9 glass sheep surrounding an NVIDIA RTX graphics card on a wooden table](images/cover.png)
+*How many sheep do you see? The right answer reveals more about AI than you'd think.*
+
 ---
 
 A farmer has 17 sheep. All but 9 die. How many are left?

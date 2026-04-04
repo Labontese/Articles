@@ -1,5 +1,8 @@
 # Jag testade 9 lokala AI-modeller på ett vanligt grafikkort. Här är vad som faktiskt fungerar.
 
+![9 glasfår omringar ett NVIDIA RTX-grafikkort på ett träbord](images/cover.png)
+*Hur många får ser du? Rätt svar avslöjar mer om AI än du tror.*
+
 En bonde har 17 får. Alla utom 9 dör. Hur många är kvar?
 
 Svarade du 8? Då resonerar du som Mistral 7B.
